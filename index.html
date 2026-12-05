@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Davi Steiner · Portfólio</title>
+  <meta name="description" content="Portfólio de Davi Steiner: sobre mim, projetos e contato." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/estilo.css" />
+  <script>
+    // aplica o tema salvo antes de desenhar a página (evita "piscar")
+    (function () {
+      var t = localStorage.getItem("tema");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro";
+      document.documentElement.dataset.tema = t;
+    })();
+  </script>
+</head>
+<body>
+  <header class="topo">
+    <nav class="nav container">
+      <a href="#inicio" class="logo" data-campo="nome">Davi Steiner</a>
+      <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li><button class="tema-btn" aria-label="Trocar tema claro/escuro">◐</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero container">
+      <div class="hero-texto revelar">
+        <p class="saudacao">Olá, eu sou</p>
+        <h1 data-campo="nome">Davi Steiner</h1>
+        <h2 class="gradiente" data-campo="titulo"></h2>
+        <p class="hero-bio" data-campo="bioCurta"></p>
+        <div class="botoes">
+          <a href="#projetos" class="btn btn-primario">Ver projetos</a>
+          <a href="#contato" class="btn btn-secundario">Fale comigo</a>
+        </div>
+      </div>
+      <div class="hero-foto revelar">
+        <img id="foto" alt="Foto de Davi Steiner" width="320" height="320" />
+      </div>
+    </section>
+
+    <section id="sobre" class="secao container">
+      <h2 class="titulo-secao revelar">Sobre mim</h2>
+      <div class="sobre-grid">
+        <div id="bio" class="revelar"></div>
+        <ul id="habilidades" class="chips revelar"></ul>
+      </div>
+    </section>
+
+    <section id="projetos" class="secao container">
+      <h2 class="titulo-secao revelar">Projetos</h2>
+      <div id="lista-projetos" class="projetos-grid"></div>
+    </section>
+
+    <section id="contato" class="secao container contato revelar">
+      <h2 class="titulo-secao">Vamos conversar?</h2>
+      <p>Estou aberto a oportunidades, parcerias e boas ideias.</p>
+      <a id="email" class="btn btn-primario" href="#">Mandar e-mail</a>
+      <ul id="redes" class="redes"></ul>
+    </section>
+  </main>
+
+  <footer class="rodape container">
+    <p>© <span id="ano"></span> <span data-campo="nome">Davi Steiner</span></p>
+  </footer>
+
+  <script src="js/conteudo.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
