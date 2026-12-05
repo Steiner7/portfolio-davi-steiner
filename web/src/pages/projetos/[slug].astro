@@ -43,10 +43,13 @@ const blocos = [
         <div><dt>Tecnologias</dt><dd>{p.tags.join(" · ")}</dd></div>
       </dl>
 
-      <div class="acoes revelar" style="--atraso:.4s">
-        {p.demo && <a href={p.demo} class="btn btn-primario" target="_blank" rel="noopener">Ver ao vivo</a>}
-        {p.codigo && <a href={p.codigo} class="btn btn-secundario" target="_blank" rel="noopener">Código no GitHub</a>}
-      </div>
+      {
+        p.demo && (
+          <div class="acoes revelar" style="--atraso:.4s">
+            <a href={p.demo} class="btn btn-primario" target="_blank" rel="noopener">Ver ao vivo</a>
+          </div>
+        )
+      }
     </header>
 
     <div class="container">

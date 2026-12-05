@@ -13,7 +13,6 @@ export const projetoSchema = z.object({
   cores: z.tuple([cor, cor]),
   imagem: z.string().max(500).nullish(),
   demo: url,
-  codigo: url,
   desafio: z.string().trim().min(1).max(3000),
   solucao: z.string().trim().min(1).max(3000),
   resultado: z.string().trim().min(1).max(3000),

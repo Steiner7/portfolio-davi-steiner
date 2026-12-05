@@ -8,7 +8,6 @@ export interface Projeto {
   cores: [string, string];
   imagem?: string | null;
   demo?: string | null;
-  codigo?: string | null;
   desafio: string;
   solucao: string;
   resultado: string;

@@ -11,7 +11,6 @@ export const projetos = pgTable("projetos", {
   cores: jsonb("cores").$type<[string, string]>().notNull(),
   imagem: text("imagem"),
   demo: text("demo"),
-  codigo: text("codigo"),
   desafio: text("desafio").notNull(),
   solucao: text("solucao").notNull(),
   resultado: text("resultado").notNull(),
