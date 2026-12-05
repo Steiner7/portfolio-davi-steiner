@@ -7,6 +7,7 @@ import { db } from "./db/client.js";
 import { mensagens, projetos } from "./db/schema.js";
 import { contatoSchema, projetoSchema } from "./validacao.js";
 import { dentroDoLimite } from "./limite.js";
+import { republicarSite } from "./republicar.js";
 import { notificarContato } from "./notificacao.js";
 
 const origens = (process.env.ALLOWED_ORIGINS ?? "")
@@ -27,6 +28,9 @@ const somenteAdmin: MiddlewareHandler = async (c, next) => {
   }
   await next();
 };
+
+const pedirNovoBuild = () =>
+  republicarSite().catch((erro) => console.error("Falha ao pedir novo build do site:", erro));
 
 const publico = ({ id, criadoEm, atualizadoEm, ...resto }: typeof projetos.$inferSelect) => resto;
 
@@ -91,12 +95,14 @@ app.put("/admin/projetos/:slug", somenteAdmin, async (c) => {
     .values(resultado.data)
     .onConflictDoUpdate({ target: projetos.slug, set: { ...resultado.data, atualizadoEm: new Date() } })
     .returning();
+  pedirNovoBuild();
   return c.json(publico(salvo));
 });
 
 app.delete("/admin/projetos/:slug", somenteAdmin, async (c) => {
   const removidos = await db.delete(projetos).where(eq(projetos.slug, c.req.param("slug"))).returning({ id: projetos.id });
   if (!removidos.length) return c.json({ erro: "Projeto não encontrado." }, 404);
+  pedirNovoBuild();
   return c.body(null, 204);
 });
 

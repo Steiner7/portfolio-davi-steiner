@@ -20,5 +20,7 @@ services:
         generateValue: true
       - key: RESEND_API_KEY
         sync: false
+      - key: CLOUDFLARE_DEPLOY_HOOK
+        sync: false
       - key: NOTIFY_EMAIL
         value: davisteiner2006@gmail.com

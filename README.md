@@ -63,7 +63,7 @@ Crie uma conta em resend.com usando o mesmo e-mail que vai receber os avisos e g
 ### 3. Render
 New → Blueprint → selecione este repositório. O `render.yaml` cria o serviço `portfolio-api`. Preencha:
 - `DATABASE_URL`: connection string do Neon
-- `ALLOWED_ORIGINS`: URL do site no Cloudflare, por exemplo `https://portfolio-davi-steiner.SEU-SUBDOMINIO.workers.dev`
+- `ALLOWED_ORIGINS`: URL do site no Cloudflare, por exemplo `https://portfolio-davi-steiner.davisteiner.workers.dev`
 - `RESEND_API_KEY`: chave do Resend (`NOTIFY_EMAIL` já vem preenchido)
 
 ### 4. Cloudflare
@@ -73,4 +73,6 @@ Workers & Pages → Create → Import a repository → selecione este repositór
 - Deploy command: `npx wrangler deploy`
 - Variável de build: `PUBLIC_API_URL` = URL do Render
 
-Os projetos são lidos da API no momento do build. Depois de alterar projetos no banco, faça um novo deploy no Cloudflare (ou crie um Deploy Hook e chame-o após a alteração).
+Os projetos são lidos da API no momento do build, então o site só mostra mudanças do banco depois de um novo build. Para isso acontecer sozinho, crie um Deploy Hook no Cloudflare (Settings → Builds → Deploy Hooks, branch `main`) e coloque a URL dele em `CLOUDFLARE_DEPLOY_HOOK`:
+- no `api/.env`, para o `npm run db:seed` pedir o build ao terminar;
+- no Render, para as rotas `PUT` e `DELETE /admin/projetos/:slug` pedirem o build depois de alterar o banco.
