@@ -3,7 +3,6 @@ import fotoDavi from "../assets/foto-davi.jpg";
 
 export const perfil = {
   nome: "Davi Steiner Freitas",
-  nomeCurto: "Davi Steiner",
   iniciais: "DS",
   cargo: "Desenvolvedor Full Stack",
   papeis: [

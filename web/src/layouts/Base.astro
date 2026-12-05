@@ -14,7 +14,7 @@ interface Props {
 }
 
 const {
-  titulo = `${perfil.nomeCurto} · ${perfil.cargo}`,
+  titulo = `${perfil.nome} · ${perfil.cargo}`,
   descricao = `${perfil.nome}: ${perfil.cargo.toLowerCase()} e estudante de Engenharia de Software. ${perfil.chamada}`,
 } = Astro.props;
 const canonica = new URL(Astro.url.pathname, Astro.site);

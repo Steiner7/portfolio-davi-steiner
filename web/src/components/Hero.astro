@@ -1,7 +1,7 @@
 ---
 import { perfil } from "../data/perfil";
 
-const [primeiro, ...resto] = perfil.nomeCurto.split(" ");
+const palavras = perfil.nome.split(" ");
 const stackHero = ["JavaScript", "React", "Node.js"];
 ---
 
@@ -33,8 +33,15 @@ const stackHero = ["JavaScript", "React", "Node.js"];
 
     <h1 class="nome">
       <span class="linha"><span class="palavra">Olá, eu sou</span></span>
-      <span class="linha"><span class="palavra grande">{primeiro}</span></span>
-      <span class="linha"><span class="palavra grande gradiente">{resto.join(" ")}.</span></span>
+      {
+        palavras.map((palavra, i) => (
+          <span class="linha">
+            <span class:list={["palavra", "grande", { gradiente: i > 0 }]} style={`--d:${0.12 * (i + 1)}s`}>
+              {palavra}{i === palavras.length - 1 ? "." : ""}
+            </span>
+          </span>
+        ))
+      }
     </h1>
 
     <p class="papel revelar" style="--atraso:.5s">
@@ -246,18 +253,17 @@ const stackHero = ["JavaScript", "React", "Node.js"];
     color: var(--texto-2);
     margin-bottom: 0.6rem;
   }
-  .linha:nth-child(2) .palavra {
-    animation-delay: 0.12s;
+  .grande {
+    animation-delay: var(--d);
   }
-  .linha:nth-child(3) .palavra {
-    animation-delay: 0.24s;
+  .grande.gradiente {
     background-size: 200% auto;
     animation:
-      subir 1.1s var(--ease) 0.24s forwards,
+      subir 1.1s var(--ease) var(--d) forwards,
       brilho 6s linear infinite;
   }
   .grande {
-    font-size: clamp(3.6rem, 13vw, 10rem);
+    font-size: clamp(3.4rem, 11vw, 8.2rem);
   }
   @keyframes subir {
     to {

@@ -1,4 +1,4 @@
-# Portfólio · Davi Steiner
+# Portfólio · Davi Steiner Freitas
 
 Portfólio pessoal com landing page, carrossel de projetos, página de case para cada trabalho e formulário de contato.
 

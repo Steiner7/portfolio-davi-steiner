@@ -69,7 +69,7 @@ export const projetosLocais: Projeto[] = [
   },
   {
     slug: "portfolio",
-    titulo: "Portfólio Davi Steiner",
+    titulo: "Portfólio Davi Steiner Freitas",
     resumo: "Este site: landing page, carrossel de projetos, páginas de case e API própria com banco de dados e aviso por e-mail.",
     ano: 2026,
     papel: "Projeto pessoal · design e desenvolvimento full stack",
