@@ -57,12 +57,16 @@ No `web/.env`, use `PUBLIC_API_URL=http://localhost:3000`. Sem essa variável, o
 ### 1. Neon
 Crie um projeto em neon.tech, copie a connection string e rode `npm run db:push` e `npm run db:seed` dentro de `api/` com ela no `.env`.
 
-### 2. Render
+### 2. Resend (aviso de mensagens por e-mail)
+Crie uma conta em resend.com usando o mesmo e-mail que vai receber os avisos e gere uma API Key em *API Keys*. Cada mensagem enviada pelo formulário é salva no banco e chega por e-mail; responder o e-mail responde direto para quem escreveu. Para enviar de um endereço próprio (ex.: `contato@seudominio.com`), verifique o domínio no Resend e preencha `EMAIL_FROM`.
+
+### 3. Render
 New → Blueprint → selecione este repositório. O `render.yaml` cria o serviço `portfolio-api`. Preencha:
 - `DATABASE_URL`: connection string do Neon
 - `ALLOWED_ORIGINS`: URL do site no Cloudflare, por exemplo `https://portfolio-davi-steiner.SEU-SUBDOMINIO.workers.dev`
+- `RESEND_API_KEY`: chave do Resend (`NOTIFY_EMAIL` já vem preenchido)
 
-### 3. Cloudflare
+### 4. Cloudflare
 Workers & Pages → Create → Import a repository → selecione este repositório.
 - Root directory: `web`
 - Build command: `npm run build`

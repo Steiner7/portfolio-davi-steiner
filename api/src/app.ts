@@ -7,6 +7,7 @@ import { db } from "./db/client.js";
 import { mensagens, projetos } from "./db/schema.js";
 import { contatoSchema, projetoSchema } from "./validacao.js";
 import { dentroDoLimite } from "./limite.js";
+import { notificarContato } from "./notificacao.js";
 
 const origens = (process.env.ALLOWED_ORIGINS ?? "")
   .split(",")
@@ -71,6 +72,7 @@ app.post("/contato", async (c) => {
   if (site) return c.json({ ok: true }, 201);
 
   await db.insert(mensagens).values({ ...dados, ip });
+  notificarContato(dados).catch((erro) => console.error("Falha ao enviar notificação por e-mail:", erro));
   return c.json({ ok: true }, 201);
 });
 

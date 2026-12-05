@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import { perfil } from "../data/perfil";
 ---
 
@@ -6,7 +7,7 @@ import { perfil } from "../data/perfil";
   <div class="container sobre">
     <div class="foto-area revelar">
       <div class="foto-moldura" data-tilt>
-        <img src={perfil.foto} alt={`Foto de ${perfil.nome}`} width="420" height="420" loading="lazy" />
+        <Image src={perfil.foto} alt={`Foto de ${perfil.nome}`} widths={[440, 880]} sizes="(max-width: 860px) 320px, 440px" format="webp" quality={82} loading="lazy" />
         <div class="foto-brilho"></div>
       </div>
       <div class="selo" aria-hidden="true">
@@ -67,6 +68,7 @@ import { perfil } from "../data/perfil";
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 30%;
   }
   .foto-brilho {
     position: absolute;

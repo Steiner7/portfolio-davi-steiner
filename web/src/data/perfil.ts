@@ -1,4 +1,5 @@
 import type { Etapa } from "./tipos";
+import fotoDavi from "../assets/foto-davi.jpg";
 
 export const perfil = {
   nome: "Davi Steiner Freitas",
@@ -17,7 +18,7 @@ export const perfil = {
     "Ao longo da minha trajetória acadêmica e profissional, desenvolvi aplicações escaláveis com Spring Boot, APIs REST, bancos de dados relacionais e tecnologias modernas do ecossistema web.",
     "Busco constantemente aprimorar minhas habilidades e explorar novas tecnologias para criar soluções eficientes e inovadoras. Se você tem uma ideia ou uma oportunidade, vamos conversar.",
   ],
-  foto: "/foto.svg",
+  foto: fotoDavi,
   localizacao: "Criciúma, Santa Catarina",
   email: "davisteiner2006@gmail.com",
   redes: [

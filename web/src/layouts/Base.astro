@@ -5,6 +5,7 @@ import "@fontsource-variable/jetbrains-mono";
 import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Rodape from "../components/Rodape.astro";
+import { getImage } from "astro:assets";
 import { perfil } from "../data/perfil";
 
 interface Props {
@@ -17,6 +18,8 @@ const {
   descricao = `${perfil.nome}: ${perfil.cargo.toLowerCase()} e estudante de Engenharia de Software. ${perfil.chamada}`,
 } = Astro.props;
 const canonica = new URL(Astro.url.pathname, Astro.site);
+const og = await getImage({ src: perfil.foto, width: 800, format: "jpg", quality: 85 });
+const ogUrl = new URL(og.src, Astro.site);
 ---
 
 <!doctype html>
@@ -35,7 +38,9 @@ const canonica = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={descricao} />
     <meta property="og:url" content={canonica} />
     <meta property="og:locale" content="pt_BR" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:alt" content={`Foto de ${perfil.nome}`} />
+    <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
       (() => {
         const salvo = localStorage.getItem("tema");
