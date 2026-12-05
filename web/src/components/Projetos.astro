@@ -43,7 +43,7 @@ const total = String(projetos.length).padStart(2, "0");
           >
             <div class="capa">
               {p.imagem ? (
-                <img src={p.imagem} alt="" loading="lazy" draggable="false" />
+                <img src={p.imagem} alt={`Tela do projeto ${p.titulo}`} loading="lazy" decoding="async" draggable="false" />
               ) : (
                 <div class="capa-arte" aria-hidden="true">
                   <span class="capa-num">{String(i + 1).padStart(2, "0")}</span>
@@ -190,6 +190,7 @@ const total = String(projetos.length).padStart(2, "0");
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: left top;
     transition: transform 1.2s var(--ease);
   }
   .slide.ativo:hover .capa img {
