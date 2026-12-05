@@ -75,7 +75,7 @@ export const projetosLocais: Projeto[] = [
     papel: "Projeto pessoal · design e desenvolvimento full stack",
     tags: ["Astro", "TypeScript", "Node.js", "Hono", "PostgreSQL"],
     cores: ["#7c5cff", "#22d3ee"],
-    imagem: "/projetos/portfolio.webp",
+    imagem: "/projetos/portfolio-v2.webp",
     demo: "https://portfolio-davi-steiner.davisteiner.workers.dev",
     desafio: "Criar um portfólio rápido, marcante visualmente e fácil de atualizar, sem precisar mexer no código a cada novo projeto.",
     solucao: "Front-end estático em Astro e TypeScript publicado no Cloudflare, API em Node.js com Hono no Render e projetos e mensagens de contato salvos em PostgreSQL no Neon com Drizzle ORM. As mensagens do formulário também chegam por e-mail pelo Resend.",
