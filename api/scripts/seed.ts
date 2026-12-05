@@ -1,10 +1,12 @@
+import { notInArray } from "drizzle-orm";
 import { db } from "../src/db/client.js";
 import { projetos } from "../src/db/schema.js";
 import { projetoSchema } from "../src/validacao.js";
 import { projetosLocais } from "../../web/src/data/projetos.js";
 
-for (const item of projetosLocais) {
-  const dados = projetoSchema.parse(item);
+const lista = projetosLocais.map((item) => projetoSchema.parse(item));
+
+for (const dados of lista) {
   await db
     .insert(projetos)
     .values(dados)
@@ -12,4 +14,10 @@ for (const item of projetosLocais) {
   console.log(`✓ ${dados.slug}`);
 }
 
-console.log(`${projetosLocais.length} projetos sincronizados.`);
+const removidos = await db
+  .delete(projetos)
+  .where(notInArray(projetos.slug, lista.map((p) => p.slug)))
+  .returning({ slug: projetos.slug });
+removidos.forEach((p) => console.log(`✗ ${p.slug} removido`));
+
+console.log(`${lista.length} projetos sincronizados, ${removidos.length} removidos.`);
