@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Sobre from "../components/Sobre.astro";
+import Projetos from "../components/Projetos.astro";
+import Stack from "../components/Stack.astro";
+import Trajetoria from "../components/Trajetoria.astro";
+import Contato from "../components/Contato.astro";
+import { getProjetos } from "../data/fonte";
+
+const projetos = await getProjetos();
+---
+
+<Base>
+  <Hero />
+  <Sobre />
+  <Projetos projetos={projetos} />
+  <Stack />
+  <Trajetoria />
+  <Contato />
+</Base>

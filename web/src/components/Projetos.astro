@@ -1,0 +1,423 @@
+---
+import type { Projeto } from "../data/tipos";
+
+interface Props {
+  projetos: Projeto[];
+}
+
+const { projetos } = Astro.props;
+const total = String(projetos.length).padStart(2, "0");
+---
+
+<section class="secao projetos" id="projetos">
+  <div class="container cabecalho">
+    <div>
+      <span class="rotulo revelar">Projetos selecionados</span>
+      <h2 class="titulo-secao revelar" style="--atraso:.1s">
+        Trabalhos que <span class="gradiente">contam histórias</span>.
+      </h2>
+    </div>
+    <p class="intro revelar" style="--atraso:.2s">
+      Cada projeto é um problema resolvido. Arraste, use as setas ou clique em um card para explorar e abra o case completo.
+    </p>
+  </div>
+
+  <div
+    class="carrossel revelar"
+    style="--atraso:.2s"
+    data-carrossel
+    role="region"
+    aria-roledescription="carrossel"
+    aria-label="Projetos"
+    tabindex="0"
+  >
+    <div class="trilho" data-trilho>
+      {
+        projetos.map((p, i) => (
+          <article
+            class="slide"
+            data-slide={i}
+            aria-roledescription="slide"
+            aria-label={`${i + 1} de ${projetos.length}: ${p.titulo}`}
+            style={`--c1:${p.cores[0]};--c2:${p.cores[1]}`}
+          >
+            <div class="capa">
+              {p.imagem ? (
+                <img src={p.imagem} alt="" loading="lazy" draggable="false" />
+              ) : (
+                <div class="capa-arte" aria-hidden="true">
+                  <span class="capa-num">{String(i + 1).padStart(2, "0")}</span>
+                  <span class="capa-titulo">{p.titulo}</span>
+                  <div class="capa-janela">
+                    <i></i><i></i><i></i>
+                    <div class="capa-linhas">
+                      <b style="width:70%"></b><b style="width:45%"></b><b style="width:85%"></b><b style="width:30%"></b>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+            <div class="info">
+              <div class="meta">
+                <span>{p.ano}</span>
+                <span>{p.papel}</span>
+              </div>
+              <h3>{p.titulo}</h3>
+              <p>{p.resumo}</p>
+              <ul class="tags">
+                {p.tags.map((t) => <li class="tag">{t}</li>)}
+              </ul>
+              <div class="links">
+                <a href={`/projetos/${p.slug}`} class="btn btn-primario">
+                  Ver case
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                </a>
+                {p.demo && <a href={p.demo} class="btn btn-secundario" target="_blank" rel="noopener">Demo</a>}
+                {p.codigo && <a href={p.codigo} class="btn btn-secundario" target="_blank" rel="noopener">Código</a>}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="container controles">
+      <div class="contador" aria-live="polite">
+        <span data-atual>01</span>
+        <span class="sep"></span>
+        <span>{total}</span>
+      </div>
+      <div class="pontos" role="tablist" aria-label="Escolher projeto">
+        {
+          projetos.map((p, i) => (
+            <button role="tab" class="ponto" data-ponto={i} aria-label={`Ir para ${p.titulo}`}>
+              <span />
+            </button>
+          ))
+        }
+      </div>
+      <div class="setas">
+        <button class="seta" data-anterior aria-label="Projeto anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+        </button>
+        <button class="seta" data-proximo aria-label="Próximo projeto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { iniciarCarrossel } from "../scripts/carrossel";
+  document.querySelectorAll<HTMLElement>("[data-carrossel]").forEach(iniciarCarrossel);
+</script>
+
+<style>
+  .projetos {
+    overflow: hidden;
+  }
+  .cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .intro {
+    max-width: 38ch;
+    color: var(--texto-2);
+  }
+  .carrossel {
+    margin-top: 4rem;
+    outline: none;
+  }
+  .trilho {
+    position: relative;
+    height: clamp(460px, 40vw, 520px);
+    perspective: 1800px;
+    touch-action: pan-y;
+    user-select: none;
+    cursor: grab;
+  }
+  .trilho.arrastando {
+    cursor: grabbing;
+  }
+  .slide {
+    --d: 0;
+    --abs: 0;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(880px, 86vw);
+    height: 100%;
+    margin-left: calc(min(880px, 86vw) / -2);
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid var(--borda);
+    background: var(--bg-2);
+    transform: translateX(calc(var(--d) * 78% + var(--arrasto, 0px))) scale(calc(1 - var(--abs) * 0.14))
+      rotateY(calc(var(--d) * -14deg));
+    opacity: calc(1 - var(--abs) * 0.45);
+    filter: saturate(calc(1 - var(--abs) * 0.5));
+    z-index: calc(10 - var(--abs));
+    transition:
+      transform 0.9s var(--ease),
+      opacity 0.9s var(--ease),
+      filter 0.9s var(--ease);
+    box-shadow: 0 50px 100px -50px color-mix(in srgb, var(--c1) 55%, transparent);
+  }
+  .arrastando .slide {
+    transition: none;
+  }
+  .slide.oculto {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .slide:not(.ativo) {
+    cursor: pointer;
+  }
+  .slide:not(.ativo) .info > * {
+    opacity: 0.4;
+  }
+  .capa {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+  }
+  .capa img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease);
+  }
+  .slide.ativo:hover .capa img {
+    transform: scale(1.05);
+  }
+  .capa-arte {
+    position: absolute;
+    inset: 0;
+    padding: 2rem;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .capa-arte::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.35), transparent 40%),
+      radial-gradient(circle at 90% 90%, rgba(0, 0, 0, 0.35), transparent 50%);
+  }
+  .capa-num {
+    position: relative;
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    opacity: 0.85;
+  }
+  .capa-titulo {
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    max-width: 11ch;
+  }
+  .capa-janela {
+    position: absolute;
+    right: -12%;
+    bottom: 18%;
+    width: 62%;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(8px);
+    padding: 0.8rem;
+    transform: rotate(-8deg);
+    transition: transform 1.2s var(--ease);
+  }
+  .slide.ativo:hover .capa-janela {
+    transform: rotate(-3deg) translateY(-8px);
+  }
+  .capa-janela i {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.7);
+    margin-right: 5px;
+  }
+  .capa-linhas {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1.2rem;
+  }
+  .capa-linhas b {
+    display: block;
+    height: 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.55);
+  }
+  .info {
+    padding: clamp(1.6rem, 3.5vw, 2.8rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .info > * {
+    transition: opacity 0.6s var(--ease);
+  }
+  .meta {
+    display: flex;
+    gap: 1rem;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--texto-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .meta span:first-child {
+    color: var(--c2);
+  }
+  .info h3 {
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .info p {
+    color: var(--texto-2);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+  }
+  .links {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+  .links .btn {
+    --h: 46px;
+    padding-inline: 1.3rem;
+    font-size: 0.92rem;
+  }
+  .controles {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .contador {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    color: var(--texto-3);
+  }
+  .contador [data-atual] {
+    color: var(--texto);
+    font-size: 1.4rem;
+  }
+  .sep {
+    width: 40px;
+    height: 1px;
+    background: var(--borda);
+  }
+  .pontos {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .ponto {
+    padding: 0.6rem 0;
+  }
+  .ponto span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--borda);
+    overflow: hidden;
+    position: relative;
+    transition: width 0.5s var(--ease);
+  }
+  .ponto span::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--grad);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .ponto[aria-selected="true"] span {
+    width: 56px;
+  }
+  .ponto[aria-selected="true"] span::after {
+    animation: progresso var(--tempo, 6s) linear forwards;
+  }
+  .carrossel.pausado .ponto[aria-selected="true"] span::after {
+    animation-play-state: paused;
+  }
+  @keyframes progresso {
+    to {
+      transform: scaleX(1);
+    }
+  }
+  .setas {
+    display: flex;
+    gap: 0.6rem;
+  }
+  .seta {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 1px solid var(--borda);
+    background: var(--card);
+    display: grid;
+    place-items: center;
+    transition: background 0.3s, transform 0.3s var(--ease), border-color 0.3s;
+  }
+  .seta:hover {
+    background: var(--card-2);
+    border-color: var(--a1);
+    transform: scale(1.06);
+  }
+  .seta svg {
+    width: 20px;
+    height: 20px;
+  }
+  @media (max-width: 860px) {
+    .trilho {
+      height: 640px;
+    }
+    .slide {
+      grid-template-columns: 1fr;
+      grid-template-rows: 220px 1fr;
+      transform: translateX(calc(var(--d) * 92% + var(--arrasto, 0px))) scale(calc(1 - var(--abs) * 0.1));
+    }
+    .capa-titulo {
+      display: none;
+    }
+    .capa-janela {
+      right: 8%;
+      bottom: 14%;
+      width: 58%;
+    }
+    .pontos {
+      display: none;
+    }
+  }
+</style>

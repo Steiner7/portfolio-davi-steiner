@@ -1,0 +1,40 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base titulo="Página não encontrada · Davi Steiner">
+  <section class="erro container">
+    <p class="codigo gradiente">404</p>
+    <h1>Essa página se perdeu no deploy.</h1>
+    <p>O endereço que você abriu não existe ou mudou de lugar.</p>
+    <a href="/" class="btn btn-primario">Voltar ao início</a>
+  </section>
+</Base>
+
+<style>
+  .erro {
+    min-height: 80svh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    text-align: center;
+    gap: 1rem;
+    padding-top: 6rem;
+  }
+  .codigo {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(6rem, 22vw, 14rem);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+  }
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    letter-spacing: -0.03em;
+  }
+  p:not(.codigo) {
+    color: var(--texto-2);
+    margin-bottom: 1rem;
+  }
+</style>

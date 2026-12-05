@@ -1,0 +1,196 @@
+---
+import { perfil } from "../data/perfil";
+
+const base = Astro.url.pathname === "/" ? "" : "/";
+const links = [
+  { href: `${base}#sobre`, rotulo: "Sobre" },
+  { href: `${base}#projetos`, rotulo: "Projetos" },
+  { href: `${base}#stack`, rotulo: "Stack" },
+  { href: `${base}#trajetoria`, rotulo: "Trajetória" },
+];
+---
+
+<header class="nav" data-nav>
+  <div class="container nav-interno">
+    <a href="/" class="marca" aria-label={`${perfil.nomeCurto}, início`}>
+      <span class="marca-icone">{perfil.iniciais}</span>
+      <span class="marca-nome">{perfil.nomeCurto}</span>
+    </a>
+
+    <nav aria-label="Principal">
+      <ul class="menu" id="menu" data-menu>
+        {links.map((l) => <li><a href={l.href}>{l.rotulo}</a></li>)}
+        <li class="menu-contato"><a href={`${base}#contato`} class="btn btn-primario">Vamos conversar</a></li>
+      </ul>
+    </nav>
+
+    <div class="acoes">
+      <button class="icone-btn" data-tema-btn aria-label="Alternar tema claro e escuro">
+        <svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        <svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+      </button>
+      <button class="icone-btn hamburguer" data-menu-btn aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    padding-block: 1.1rem;
+    transition: padding 0.4s var(--ease), background 0.4s var(--ease), border-color 0.4s var(--ease);
+    border-bottom: 1px solid transparent;
+  }
+  .nav.rolado {
+    padding-block: 0.7rem;
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
+    backdrop-filter: blur(16px) saturate(1.4);
+    border-color: var(--borda);
+  }
+  .nav-interno {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: var(--display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .marca-icone {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--grad);
+    color: #fff;
+    font-size: 0.9rem;
+    transition: transform 0.5s var(--ease);
+  }
+  .marca:hover .marca-icone {
+    transform: rotate(-8deg) scale(1.06);
+  }
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+    font-size: 0.95rem;
+  }
+  .menu a:not(.btn) {
+    color: var(--texto-2);
+    position: relative;
+    transition: color 0.3s;
+  }
+  .menu a:not(.btn)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 1px;
+    background: var(--grad);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s var(--ease);
+  }
+  .menu a:not(.btn):hover,
+  .menu a.ativo {
+    color: var(--texto);
+  }
+  .menu a:not(.btn):hover::after,
+  .menu a.ativo::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .menu .btn {
+    --h: 42px;
+    padding-inline: 1.2rem;
+    font-size: 0.9rem;
+  }
+  .acoes {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .icone-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--borda);
+    background: var(--card);
+    transition: background 0.3s;
+  }
+  .icone-btn:hover {
+    background: var(--card-2);
+  }
+  .icone-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+  :global([data-tema="claro"]) .sol,
+  :global([data-tema="escuro"]) .lua {
+    display: none;
+  }
+  .hamburguer {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .hamburguer span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.4s var(--ease);
+  }
+  .hamburguer[aria-expanded="true"] span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+  .hamburguer[aria-expanded="true"] span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+
+  @media (max-width: 860px) {
+    .hamburguer {
+      display: flex;
+    }
+    .menu {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.8rem;
+      font-family: var(--display);
+      font-size: 2rem;
+      background: color-mix(in srgb, var(--bg) 96%, transparent);
+      backdrop-filter: blur(20px);
+      clip-path: circle(0 at calc(100% - 40px) 40px);
+      transition: clip-path 0.7s var(--ease);
+      visibility: hidden;
+    }
+    .menu.aberto {
+      clip-path: circle(150% at calc(100% - 40px) 40px);
+      visibility: visible;
+    }
+    .menu .btn {
+      --h: 54px;
+      font-size: 1.05rem;
+      margin-top: 1rem;
+    }
+  }
+</style>

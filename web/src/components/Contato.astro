@@ -1,0 +1,231 @@
+---
+import { perfil } from "../data/perfil";
+import { apiUrl } from "../data/fonte";
+---
+
+<section class="secao contato" id="contato">
+  <div class="container">
+    <div class="caixa revelar">
+      <div class="brilho" aria-hidden="true"></div>
+      <div class="texto">
+        <span class="rotulo">Contato</span>
+        <h2 class="titulo-secao">
+          Tem uma ideia? <span class="gradiente">Vamos construir juntos.</span>
+        </h2>
+        <p>Mande uma mensagem sobre um projeto, uma vaga ou só para trocar uma ideia. Respondo o mais rápido possível.</p>
+        <ul class="redes">
+          {
+            perfil.redes.map((r) => (
+              <li>
+                <a href={r.url} target="_blank" rel="noopener">
+                  {r.nome}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <form class="form" data-form data-api={apiUrl} data-email={perfil.email} novalidate>
+        <div class="campo">
+          <input id="nome" name="nome" required maxlength="120" placeholder=" " autocomplete="name" />
+          <label for="nome">Seu nome</label>
+        </div>
+        <div class="campo">
+          <input id="email" name="email" type="email" required maxlength="200" placeholder=" " autocomplete="email" />
+          <label for="email">Seu e-mail</label>
+        </div>
+        <div class="campo">
+          <textarea id="mensagem" name="mensagem" required minlength="10" maxlength="4000" rows="5" placeholder=" "></textarea>
+          <label for="mensagem">Sua mensagem</label>
+        </div>
+        <input type="text" name="site" class="isca" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button type="submit" class="btn btn-primario enviar">
+          <span data-rotulo>Enviar mensagem</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"></path></svg>
+        </button>
+        <p class="aviso" data-aviso role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>("[data-form]").forEach((form) => {
+    const aviso = form.querySelector<HTMLElement>("[data-aviso]")!;
+    const botao = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    const rotulo = form.querySelector<HTMLElement>("[data-rotulo]")!;
+    const api = form.dataset.api ?? "";
+    const email = form.dataset.email ?? "";
+
+    const avisar = (texto: string, tipo: "ok" | "erro" | "") => {
+      aviso.textContent = texto;
+      aviso.dataset.tipo = tipo;
+    };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const dados = Object.fromEntries(new FormData(form)) as Record<string, string>;
+
+      if (!api) {
+        const assunto = encodeURIComponent(`Contato pelo portfólio: ${dados.nome}`);
+        const corpo = encodeURIComponent(`${dados.mensagem}\n\n${dados.nome} · ${dados.email}`);
+        location.href = `mailto:${email}?subject=${assunto}&body=${corpo}`;
+        return;
+      }
+
+      botao.disabled = true;
+      rotulo.textContent = "Enviando...";
+      avisar("", "");
+      try {
+        const resposta = await fetch(`${api}/contato`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(dados),
+          signal: AbortSignal.timeout(70_000),
+        });
+        if (!resposta.ok) {
+          const corpo = await resposta.json().catch(() => ({}));
+          throw new Error(corpo.erro ?? "Não foi possível enviar agora.");
+        }
+        form.reset();
+        avisar("Mensagem enviada! Obrigado pelo contato, retorno em breve.", "ok");
+      } catch (erro) {
+        avisar(`${(erro as Error).message} Tente de novo ou escreva para ${email}.`, "erro");
+      } finally {
+        botao.disabled = false;
+        rotulo.textContent = "Enviar mensagem";
+      }
+    });
+  });
+</script>
+
+<style>
+  .caixa {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    padding: clamp(2rem, 5vw, 4rem);
+    border-radius: 36px;
+    border: 1px solid var(--borda);
+    background: var(--bg-2);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .brilho {
+    position: absolute;
+    inset: -40%;
+    z-index: -1;
+    background: conic-gradient(from 0deg, transparent, color-mix(in srgb, var(--a1) 25%, transparent), transparent 40%, color-mix(in srgb, var(--a2) 20%, transparent), transparent 70%);
+    animation: girar 16s linear infinite;
+    filter: blur(60px);
+  }
+  @keyframes girar {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .texto p {
+    color: var(--texto-2);
+    margin-top: 1.2rem;
+    max-width: 42ch;
+  }
+  .redes {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 2rem;
+  }
+  .redes a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--borda);
+    background: var(--card);
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .redes a:hover {
+    background: var(--card-2);
+    border-color: var(--a1);
+  }
+  .redes svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.3s var(--ease);
+  }
+  .redes a:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .form {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+  .campo {
+    position: relative;
+  }
+  .campo input,
+  .campo textarea {
+    width: 100%;
+    padding: 1.5rem 1.1rem 0.6rem;
+    border-radius: 14px;
+    border: 1px solid var(--borda);
+    background: var(--card);
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .campo input:focus,
+  .campo textarea:focus {
+    border-color: var(--a1);
+    background: var(--card-2);
+  }
+  .campo label {
+    position: absolute;
+    left: 1.1rem;
+    top: 1.05rem;
+    color: var(--texto-3);
+    pointer-events: none;
+    transform-origin: left;
+    transition: transform 0.3s var(--ease), color 0.3s;
+  }
+  .campo :is(input, textarea):is(:focus, :not(:placeholder-shown)) + label {
+    transform: translateY(-0.65rem) scale(0.75);
+    color: var(--a2);
+  }
+  .isca {
+    position: absolute;
+    left: -9999px;
+  }
+  .enviar {
+    justify-self: start;
+  }
+  .enviar:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  .aviso {
+    font-size: 0.92rem;
+    min-height: 1.4em;
+  }
+  .aviso[data-tipo="ok"] {
+    color: #22c55e;
+  }
+  .aviso[data-tipo="erro"] {
+    color: #f43f5e;
+  }
+  @media (max-width: 860px) {
+    .caixa {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

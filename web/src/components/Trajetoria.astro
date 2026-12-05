@@ -1,0 +1,111 @@
+---
+import { trajetoria } from "../data/perfil";
+---
+
+<section class="secao" id="trajetoria">
+  <div class="container trajetoria">
+    <div class="lado">
+      <span class="rotulo revelar">Trajetória</span>
+      <h2 class="titulo-secao revelar" style="--atraso:.1s">
+        O caminho <span class="gradiente">até aqui</span>.
+      </h2>
+    </div>
+
+    <ol class="linha-tempo" data-linha-tempo>
+      <span class="progresso" aria-hidden="true"></span>
+      {
+        trajetoria.map((etapa, i) => (
+          <li class="etapa revelar" style={`--atraso:${i * 0.1}s`}>
+            <span class="marcador" aria-hidden="true" />
+            <span class="periodo">{etapa.periodo}</span>
+            <h3>{etapa.titulo}</h3>
+            <span class="local">{etapa.local}</span>
+            <p>{etapa.descricao}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .trajetoria {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 6vw, 5rem);
+  }
+  .lado {
+    position: sticky;
+    top: 120px;
+    align-self: start;
+  }
+  .linha-tempo {
+    position: relative;
+    list-style: none;
+    padding-left: 2.5rem;
+    display: grid;
+    gap: 2.5rem;
+  }
+  .linha-tempo::before,
+  .progresso {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--borda);
+  }
+  .progresso {
+    background: var(--grad);
+    transform-origin: top;
+    transform: scaleY(var(--p, 0));
+  }
+  .etapa {
+    position: relative;
+    padding: 1.8rem;
+    border-radius: var(--raio);
+    border: 1px solid var(--borda);
+    background: var(--card);
+  }
+  .marcador {
+    position: absolute;
+    left: calc(-2.5rem + 1px);
+    top: 2rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--a2);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--a2) 15%, transparent);
+  }
+  .periodo {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--a2);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .etapa h3 {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    margin-top: 0.4rem;
+  }
+  .local {
+    color: var(--texto-3);
+    font-size: 0.92rem;
+  }
+  .etapa p {
+    color: var(--texto-2);
+    margin-top: 0.8rem;
+  }
+  @media (max-width: 860px) {
+    .trajetoria {
+      grid-template-columns: 1fr;
+    }
+    .lado {
+      position: static;
+    }
+  }
+</style>

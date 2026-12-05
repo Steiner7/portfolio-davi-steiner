@@ -1,0 +1,115 @@
+---
+import { stack } from "../data/perfil";
+
+const todas = Object.values(stack).flat();
+---
+
+<section class="secao" id="stack">
+  <div class="faixa" aria-hidden="true">
+    <div class="faixa-trilho">
+      {[...todas, ...todas].map((t) => <span>{t}<i>✦</i></span>)}
+    </div>
+  </div>
+
+  <div class="container">
+    <span class="rotulo revelar">Stack & ferramentas</span>
+    <h2 class="titulo-secao revelar" style="--atraso:.1s">
+      As ferramentas que uso para <span class="gradiente">construir</span>.
+    </h2>
+
+    <div class="grupos">
+      {
+        Object.entries(stack).map(([grupo, itens], i) => (
+          <div class="grupo revelar" style={`--atraso:${0.1 + i * 0.08}s`} data-holofote>
+            <span class="grupo-num">0{i + 1}</span>
+            <h3>{grupo}</h3>
+            <ul>
+              {itens.map((t) => <li class="tag">{t}</li>)}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faixa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    translate: 0 -50%;
+    rotate: -2deg;
+    padding-block: 1.1rem;
+    background: var(--grad);
+    overflow: hidden;
+    color: #fff;
+    width: 104%;
+    margin-left: -2%;
+  }
+  .faixa-trilho {
+    display: flex;
+    width: max-content;
+    animation: correr 40s linear infinite;
+  }
+  .faixa span {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+  }
+  .faixa i {
+    font-style: normal;
+    margin-inline: 1.6rem;
+    opacity: 0.7;
+    font-size: 1rem;
+  }
+  @keyframes correr {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .grupos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.2rem;
+    margin-top: 3.5rem;
+  }
+  .grupo {
+    position: relative;
+    padding: 1.8rem;
+    border-radius: var(--raio);
+    border: 1px solid var(--borda);
+    background: var(--card);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .grupo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(400px circle at var(--hx, -100%) var(--hy, -100%), color-mix(in srgb, var(--a1) 18%, transparent), transparent 45%);
+  }
+  .grupo-num {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--texto-3);
+  }
+  .grupo h3 {
+    font-family: var(--display);
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    margin: 0.4rem 0 1.2rem;
+  }
+  .grupo ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+  }
+</style>

@@ -1,0 +1,153 @@
+---
+import { perfil } from "../data/perfil";
+---
+
+<section class="secao" id="sobre">
+  <div class="container sobre">
+    <div class="foto-area revelar">
+      <div class="foto-moldura" data-tilt>
+        <img src={perfil.foto} alt={`Foto de ${perfil.nome}`} width="420" height="420" loading="lazy" />
+        <div class="foto-brilho"></div>
+      </div>
+      <div class="selo" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs><path id="circulo" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"></path></defs>
+          <text><textPath href="#circulo">DESENVOLVEDOR WEB · ENG. DE SOFTWARE · </textPath></text>
+        </svg>
+        <span>{perfil.iniciais}</span>
+      </div>
+    </div>
+
+    <div class="texto">
+      <span class="rotulo revelar">Sobre mim</span>
+      <h2 class="titulo-secao revelar" style="--atraso:.1s">
+        Código com <span class="gradiente">propósito</span>, design com cuidado.
+      </h2>
+      <div class="paragrafos">
+        {perfil.sobre.map((p, i) => <p class="revelar" style={`--atraso:${0.15 + i * 0.08}s`}>{p}</p>)}
+      </div>
+      <dl class="numeros">
+        {
+          perfil.numeros.map((n, i) => (
+            <div class="numero revelar" style={`--atraso:${0.3 + i * 0.1}s`}>
+              <dt class="gradiente">{n.valor}</dt>
+              <dd>{n.rotulo}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sobre {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(3rem, 7vw, 6rem);
+    align-items: center;
+  }
+  .foto-area {
+    position: relative;
+    max-width: 440px;
+    width: 100%;
+    justify-self: center;
+  }
+  .foto-moldura {
+    position: relative;
+    border-radius: 32px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border: 1px solid var(--borda);
+    transform-style: preserve-3d;
+    transition: transform 0.4s var(--ease);
+    box-shadow: 0 40px 80px -40px color-mix(in srgb, var(--a1) 60%, transparent);
+  }
+  .foto-moldura img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .foto-brilho {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.25), transparent 50%);
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+  .selo {
+    position: absolute;
+    right: -28px;
+    bottom: -28px;
+    width: 120px;
+    height: 120px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--bg-2);
+    border: 1px solid var(--borda);
+  }
+  .selo svg {
+    position: absolute;
+    inset: 0;
+    animation: girar 18s linear infinite;
+  }
+  .selo text {
+    font-family: var(--mono);
+    font-size: 9.4px;
+    letter-spacing: 0.16em;
+    fill: var(--texto-2);
+  }
+  .selo span {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.3rem;
+  }
+  @keyframes girar {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .paragrafos {
+    display: grid;
+    gap: 1.1rem;
+    margin-top: 1.8rem;
+    color: var(--texto-2);
+  }
+  .numeros {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2.6rem;
+  }
+  .numero {
+    padding: 1.2rem;
+    border-radius: 16px;
+    border: 1px solid var(--borda);
+    background: var(--card);
+  }
+  .numero dt {
+    font-family: var(--display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .numero dd {
+    font-size: 0.85rem;
+    color: var(--texto-2);
+    margin-top: 0.3rem;
+  }
+  @media (max-width: 860px) {
+    .sobre {
+      grid-template-columns: 1fr;
+    }
+    .foto-area {
+      max-width: 320px;
+    }
+  }
+  @media (max-width: 520px) {
+    .numeros {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,34 +1,72 @@
 # Portfólio · Davi Steiner
 
-Site pessoal feito com **HTML, CSS e JavaScript puros**: sem build, sem dependências. Abre direto no navegador e funciona no GitHub Pages, na Vercel ou na Netlify.
+Portfólio pessoal com landing page, carrossel de projetos, página de case para cada trabalho e formulário de contato.
 
-## Como editar
-
-| Quero mudar… | Arquivo |
-|---|---|
-| Nome, bio, habilidades, projetos, e-mail e redes | `js/conteudo.js` |
-| Cores, fontes, arredondamento | topo de `css/estilo.css` (variáveis `--cor-destaque` etc.) |
-| Foto | coloque `assets/foto.jpg` e troque `foto:` em `js/conteudo.js` |
-| Imagem de um projeto | coloque em `assets/` e preencha `imagem: "assets/nome.png"` |
-
-Os pontos marcados com `// TROCAR` em `js/conteudo.js` são conteúdo de exemplo.
-
-## Ver no computador
-
-No VS Code, instale a extensão **Live Server**, clique com o botão direito em `index.html` → *Open with Live Server*.
-Ou, no terminal: `python3 -m http.server` e abra http://localhost:8000.
-
-## Publicar
-
-- **GitHub Pages** (grátis, mais simples): no repositório, *Settings → Pages → Source: Deploy from a branch → `main` / root*. O site fica em `https://steiner7.github.io/portfolio-davi-steiner/`.
-- **Vercel** ou **Netlify**: importe o repositório do GitHub; não precisa configurar comando de build nem pasta (é a raiz). Cada push na `main` publica automaticamente.
-
-## Estrutura
+| Parte | Tecnologia | Hospedagem |
+|---|---|---|
+| Site (`web/`) | Astro + TypeScript | Cloudflare Workers (assets estáticos) |
+| API (`api/`) | Node.js + Hono + Drizzle ORM | Render |
+| Banco | PostgreSQL | Neon |
 
 ```
-index.html        página única (estrutura)
-css/estilo.css    visual, tema claro/escuro, responsivo
-js/conteudo.js    TODO o conteúdo editável
-js/main.js        monta a página a partir do conteúdo
-assets/           foto, favicon e imagens dos projetos
+web/
+  src/data/perfil.ts      textos, stack, trajetória, redes
+  src/data/projetos.ts    projetos usados como fallback e no seed do banco
+  src/components/         seções da landing page
+  src/pages/              página inicial, case de cada projeto e 404
+api/
+  src/app.ts              rotas da API
+  src/db/schema.ts        tabelas projetos e mensagens
+  scripts/seed.ts         envia os projetos de web/src/data para o banco
+render.yaml               blueprint do Render
 ```
+
+## Rodando localmente
+
+```bash
+cd api
+cp .env.example .env
+npm install
+npm run db:push
+npm run db:seed
+npm run dev
+```
+
+```bash
+cd web
+cp .env.example .env
+npm install
+npm run dev
+```
+
+No `web/.env`, use `PUBLIC_API_URL=http://localhost:3000`. Sem essa variável, o site usa os projetos de `web/src/data/projetos.ts` e o formulário abre o e-mail.
+
+## API
+
+| Método | Rota | Descrição |
+|---|---|---|
+| GET | `/projetos` | lista os projetos |
+| GET | `/projetos/:slug` | um projeto |
+| POST | `/contato` | salva uma mensagem (`nome`, `email`, `mensagem`) |
+| GET | `/admin/mensagens` | mensagens recebidas (Bearer `ADMIN_TOKEN`) |
+| PUT | `/admin/projetos/:slug` | cria ou atualiza um projeto (Bearer `ADMIN_TOKEN`) |
+| DELETE | `/admin/projetos/:slug` | remove um projeto (Bearer `ADMIN_TOKEN`) |
+
+## Deploy
+
+### 1. Neon
+Crie um projeto em neon.tech, copie a connection string e rode `npm run db:push` e `npm run db:seed` dentro de `api/` com ela no `.env`.
+
+### 2. Render
+New → Blueprint → selecione este repositório. O `render.yaml` cria o serviço `portfolio-api`. Preencha:
+- `DATABASE_URL`: connection string do Neon
+- `ALLOWED_ORIGINS`: URL do site no Cloudflare, por exemplo `https://portfolio-davi-steiner.SEU-SUBDOMINIO.workers.dev`
+
+### 3. Cloudflare
+Workers & Pages → Create → Import a repository → selecione este repositório.
+- Root directory: `web`
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Variável de build: `PUBLIC_API_URL` = URL do Render
+
+Os projetos são lidos da API no momento do build. Depois de alterar projetos no banco, faça um novo deploy no Cloudflare (ou crie um Deploy Hook e chame-o após a alteração).

@@ -1,0 +1,75 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Rodape from "../components/Rodape.astro";
+import { perfil } from "../data/perfil";
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+}
+
+const {
+  titulo = `${perfil.nomeCurto} · ${perfil.cargo}`,
+  descricao = `${perfil.nome}: ${perfil.cargo.toLowerCase()} e estudante de Engenharia de Software. ${perfil.chamada}`,
+} = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="author" content={perfil.nome} />
+    <link rel="canonical" href={canonica} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#07070c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary" />
+    <script is:inline>
+      (() => {
+        const salvo = localStorage.getItem("tema");
+        const tema = salvo ?? (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro");
+        document.documentElement.dataset.tema = tema;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <Nav />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Rodape />
+    <script>
+      import "../scripts/efeitos";
+    </script>
+  </body>
+</html>
+
+<style>
+  .pular {
+    position: fixed;
+    top: -100px;
+    left: 1rem;
+    z-index: 200;
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    background: var(--a1);
+    color: #fff;
+    font-weight: 600;
+  }
+  .pular:focus {
+    top: 1rem;
+  }
+</style>
